@@ -1,3 +1,4 @@
+// TODO: Switch to CSS modules for this component
 import "../../styles/Header.css";
 import React, { useContext, useEffect } from 'react';
 import { AppThemeContext } from "../../contexts/colours";
@@ -9,16 +10,16 @@ import logo from "../../assets/SVGs/logo-transparent.svg";
 import { useScrollStyling } from "../../utils/useScrollStyling";
 import { faDownload, faGlobe, faNewspaper, faShieldHalved } from "@fortawesome/free-solid-svg-icons";
 
-const SecondaryNavItem = ({ text, id="", icon, target="/", onClick=() => { }, internal=true }) => {
-	const { colours } = useContext(AppThemeContext);
+const SecondaryNavItem = ({ text, id="", icon, target, onClick=() => { }, internal=true }) => {
 	const { appText } = useContext(localeContext);
+	const ItemComponent = target ? Link : 'p';
 	
 	return (
 		<li className="nav-item" {...(id ? { id } : {})} onClick={onClick}>
-			{ icon && <Link to={target}><FontAwesomeIcon icon={icon} fontSize={"2em"} />{text && (<span> &nbsp;&nbsp;</span>)}</Link> }
-			{text && <Link to={target} style={{ fontSize: '1.5em' }} target={internal ? '' : '_blank'} rel={internal ? '' : 'noopener noreferrer'}>
+			{ icon && <ItemComponent to={target}><FontAwesomeIcon icon={icon} fontSize={"2em"} />{text && (<span> &nbsp;&nbsp;</span>)}</ItemComponent> }
+			{text && <ItemComponent to={target} style={{ fontSize: '1.5em' }} target={internal ? '' : '_blank'} rel={internal ? '' : 'noopener noreferrer'}>
 				{appText[text] || text}
-			</Link>}
+			</ItemComponent>}
 		</li>
 	)
 }

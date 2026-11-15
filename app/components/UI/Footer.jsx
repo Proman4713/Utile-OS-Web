@@ -1,37 +1,32 @@
-import "../../styles/Footer.css"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useContext } from "react";
-import { AppThemeContext } from "../../contexts/colours";
-import I18NText from "./I18NText";
-import lockup from "../../assets/SVGs/lockup-transparent.svg"
-import { Link, useNavigate } from "react-router";
-import { faGithub, faYoutube } from "@fortawesome/free-brands-svg-icons";
-import { faCoffee, faDownload, faEnvelope, faLegal, faShieldHalved, faWarning } from "@fortawesome/free-solid-svg-icons";
-import useWindowDimensions from "../../utils/windowDimensions";
-import { localeContext } from "../../contexts/localeManagement";
-import { faMastodon } from '@fortawesome/free-brands-svg-icons';
+import '../../styles/Footer.css'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useContext } from 'react';
+import { AppThemeContext } from '../../contexts/colours';
+import I18NText from './I18NText';
+import lockup from '../../assets/SVGs/lockup-transparent.svg'
+import { Link, useNavigate } from 'react-router';
+import { faGithub, faYoutube, faMastodon } from '@fortawesome/free-brands-svg-icons';
+import { faCoffee, faDownload, faEnvelope, faLegal, faShieldHalved, faWarning } from '@fortawesome/free-solid-svg-icons';
+import useWindowDimensions from '../../utils/windowDimensions';
+import { localeContext } from '../../contexts/localeManagement';
 
-function Social({ icon, to="", external=true, innerKey, RTL }) {
+function Social({ icon, to='', external=true, innerKey, RTL }) {
 	const content = <>
-		<FontAwesomeIcon style={{ fontSize: "1.6em" }} icon={icon} />
+		<FontAwesomeIcon style={{ fontSize: '1.6em' }} icon={icon} />
 	</>
-
-	const commonProps = {
-		key: innerKey,
-		className: `${RTL ? 'flex-row-reverse' : 'flex'} align-center social`,
-	}
+	const className = `${RTL ? 'flex-row-reverse' : 'flex'} align-center social`;
 
 	let component = <></>;
 
 	if (external) {
 		component = (
-			<a {...commonProps} href={to} target='_blank' rel='noopener noreferrer'>
+			<a key={innerKey} className={className} href={to} target='_blank' rel='noopener noreferrer'>
 				{content}
 			</a>
 		)
 	} else {
 		component = (
-			<Link {...commonProps} to={to}>
+			<Link key={innerKey} className={className} to={to}>
 				{content}
 			</Link>
 		)
