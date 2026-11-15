@@ -119,6 +119,11 @@ input {
 	gap: 16px;
 }
 
+/* For grids or containers inside sub-spaced containers */
+.tight-spacing {
+	gap: 8px;
+}
+
 .flex-container {
 	display: flex;
 	flex: 1;
@@ -163,6 +168,11 @@ input {
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+}
+
+.flex-wrap-wrap {
+	display: flex;
+	flex-wrap: wrap;
 }
 
 .justify-start {

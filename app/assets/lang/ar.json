@@ -26,5 +26,9 @@
 	"reordered_layout": "إعادة ترتيب واجهة سطح المكتب للألفة للمستخدمين الجدد",
 	"preconfigured_themes": "سمات لواجهة المستخدم وقائمة التشخيل وتأثيرات ضبابية مُعدّة مسبقًا",
 	"gnome_extensions": "امتدادات GNOME مثبتة ومُعدة مسبقًا للضبابية، الحافظات، ميزات واجهة المستخدم والمزيد...",
-	"optimised_keybinds": "اختصارات لوحة مفاتيح محسّنة للمهاجرين من Windows و macOS"
+	"optimised_keybinds": "اختصارات لوحة مفاتيح محسّنة للمهاجرين من Windows و macOS",
+	"utile_blog": "مدونة Utile",
+	"featured_articles": "مقالات مميزة:",
+	"by_author": "من",
+	"no_articles": "لم يتم العثور على أية مقالات"
 }

@@ -9,10 +9,16 @@ export const localeContext = createContext();
 import en from "../assets/lang/en.json";
 import ar from "../assets/lang/ar.json";
 
+const dateLocaleMap = {
+	'en': 'en-GB',
+	'ar': 'ar-EG'
+}
+
 export function LocaleProvider({
 	children
 }) {
-	const [locale, setLocale] = useState("en");
+	const [locale, setLocale] = useState('en');
+	const [dateLocale, setDateLocale] = useState(dateLocaleMap['en'] || 'en-GB');
 	const availableLocales = { en, ar }
 	const [ isRTL, setIsRTL ] = useState(false);
 	//const memoizedLocale = useMemo(() => locale, [locale]);
@@ -25,6 +31,7 @@ export function LocaleProvider({
 			if (localeSetting !== null) {
 				setLocale(localeSetting);
 				setIsRTL(localeSetting === "ar")
+				if (dateLocaleMap[localeSetting]) setDateLocale(dateLocaleMap[localeSetting]);
 			}
 		} catch (e) {
 			return;
@@ -36,7 +43,7 @@ export function LocaleProvider({
 			if (typeof window === "undefined") return setLocale(locale);
 			localStorage.setItem('locale', locale);
 			setLocale(locale);
-			setIsRTL(locale === "ar")
+			setIsRTL(['ar'].includes(locale));
 		} catch (e) {
 			return;
 		}
@@ -85,6 +92,7 @@ export function LocaleProvider({
 		<localeContext.Provider
 			value={{
 				locale,
+				dateLocale,
 				getApplicationLocale,
 				setApplicationLocale,
 				appText,

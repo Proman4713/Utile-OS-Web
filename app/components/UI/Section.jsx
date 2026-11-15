@@ -4,6 +4,31 @@ import { AppThemeContext } from "../../contexts/colours";
 import useLetAnimation from "../../utils/useLetAnimation";
 import useWindowDimensions from "../../utils/windowDimensions";
 
+/**
+ * @param {React.ReactNode} children
+ * @param {boolean} shouldAnimate
+ * @param {boolean} slow
+ * @param {number} offset The offset of the animation delay for the children, in case this function is used in a nested component
+ * @returns {React.ReactNode}
+ * Automatically use motion to fade-in the children of the component in which this function is used
+ */
+export function motioniseChildren(children, shouldAnimate, slow, offset=0) {
+	return React.Children.map(children, (child, i) => {
+		const factor = i + offset;
+
+		return React.cloneElement(
+			child,
+			{
+				key: `section-child-${i}-${shouldAnimate}`,
+				initial: shouldAnimate ? { opacity: 0, transform: "translateY(30px)" } : false,
+				whileInView: shouldAnimate ? { opacity: 1, transform: "translateY(0px)" } : false,
+				transition: shouldAnimate ? { duration: slow ? 1 : 0.4, delay: 0.3 + (factor * (slow ? 0.8 : 0.3)) } : false,
+				viewport: shouldAnimate ? { once: true } : false
+			}
+		);
+	});
+}
+
 export default function Section({
 	background=false,
 	backgroundConfig={
@@ -34,16 +59,8 @@ export default function Section({
 	}), [noGap]);
 
 	const renderChildren = useMemo(() => {
-		return React.Children.map(children, (child, i) =>
-			React.cloneElement(child, {
-				key: `section-child-${i}-${shouldAnimate}`,
-				initial: shouldAnimate ? { opacity: 0, transform: "translateY(30px)" } : false,
-				whileInView: shouldAnimate ? { opacity: 1, transform: "translateY(0px)" } : false,
-				transition: shouldAnimate ? { duration: slow ? 1 : 0.4, delay: 0.3 + (i * (slow ? 0.8 : 0.3)) } : false,
-				viewport: shouldAnimate ? { once: true } : false
-			})
-		)
-	}, [shouldAnimate, children])
+		return motioniseChildren(children, shouldAnimate, slow);
+	}, [children, shouldAnimate, slow])
 
 	return (
 		<>
