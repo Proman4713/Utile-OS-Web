@@ -9,22 +9,30 @@ import { faGithub, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { faCoffee, faDownload, faEnvelope, faLegal, faShieldHalved, faWarning } from "@fortawesome/free-solid-svg-icons";
 import useWindowDimensions from "../../utils/windowDimensions";
 import { localeContext } from "../../contexts/localeManagement";
+import { faMastodon } from '@fortawesome/free-brands-svg-icons';
 
-function Social({ icon, text, to="", external=true, innerKey, RTL }) {
+function Social({ icon, to="", external=true, innerKey, RTL }) {
+	const content = <>
+		<FontAwesomeIcon style={{ fontSize: "1.6em" }} icon={icon} />
+	</>
+
+	const commonProps = {
+		key: innerKey,
+		className: `${RTL ? 'flex-row-reverse' : 'flex'} align-center social`,
+	}
+
 	let component = <></>;
 
 	if (external) {
 		component = (
-			<div key={innerKey} className={`${RTL ? "flex-row-reverse" : "flex"} align-center social`} onClick={() => window.open(to, "_blank")}>
-				<FontAwesomeIcon style={{ fontSize: "1.6em" }} icon={icon} />
-				<I18NText mode="brand" className="homepage-text footnote" style={{ color: "inherit" }}>{text}</I18NText>
-			</div>
+			<a {...commonProps} href={to} target='_blank' rel='noopener noreferrer'>
+				{content}
+			</a>
 		)
 	} else {
 		component = (
-			<Link key={innerKey} className={`${RTL ? "flex-row-reverse" : "flex"} align-center social`} to={to}>
-				<FontAwesomeIcon style={{ fontSize: "1.6em" }} icon={icon} />
-				<I18NText mode="brand" className="homepage-text footnote" style={{ color: "inherit" }}>{text}</I18NText>
+			<Link {...commonProps} to={to}>
+				{content}
 			</Link>
 		)
 	}
@@ -32,47 +40,39 @@ function Social({ icon, text, to="", external=true, innerKey, RTL }) {
 }
 
 export const defaultParagraphs = [
-	"experimental_only", "supported_archs", "support_us", "made_with_passion"
+	'experimental_only', 'support_us', 'made_with_passion', 'copyright'
 ]
 
 export const defaultSocials = [
-	[faYoutube, "youtube", "https://youtube.com/@lots_of_codeswallop"],
-	[faGithub, "github", "https://github.com/Proman4713/Utile-OS"],
-	[faCoffee, "buy_coffee", "https://buymeacoffee.com/codeswallop"],
-	[faEnvelope, "contact", "mailto:aaser.mohammed@mawjood.education"],
-	[faWarning, "experimental", "/about", false],
-	[faShieldHalved, "privacy", "/privacy", false],
-	[faDownload, "download_utile", "/download", false],
-	[faLegal, "copyright", "https://github.com/Proman4713/Utile-OS-web/tree/main/LICENSE"],
+	[faMastodon, 'https://floss.social/@proman4713'],
+	[faYoutube, 'https://youtube.com/@lots_of_codeswallop'],
+	[faGithub, 'https://github.com/Proman4713/Utile-OS'],
+	[faCoffee, 'https://buymeacoffee.com/codeswallop'],
+	[faEnvelope, 'mailto:aaser.mohammed@mawjood.education'],
+	[faShieldHalved, '/privacy', false],
 ]
 
 export default function Footer({ paragraphs=defaultParagraphs, socials=defaultSocials }) {
 	const { colours } = useContext(AppThemeContext);
 	const { isMobile } = useWindowDimensions();
-	const { appText } = useContext(localeContext);
 	const { isRTL } = useContext(localeContext);
 
 	return (
 		<>
-			<div className="flex justify-space-between align-center" style={{ minHeight: 344, backgroundColor: colours.brand + "44", [isRTL ? "flexDirection" : ""]: "row-reverse", zIndex: 9999, padding: 20 }}>
-				<div className="flex-cmn justify-space-between align-center" style={{ height: "100%", [isMobile ? "" : "maxWidth"]: 560 }}>
+			<div className='flex justify-space-between align-center' style={{ minHeight: 256, backgroundColor: colours.brand + '44', [isRTL ? 'flexDirection' : '']: 'row-reverse', zIndex: 9999, padding: 20 }}>
+				<div className='flex-cmn justify-space-between align-center' style={{ height: '100%', [isMobile ? '' : 'maxWidth']: 560 }}>
 					<img
 						src={lockup}
-						alt="Utile OS lockup"
+						alt='Utile OS lockup'
 						style={{ height: 80 }}
 					/>
 					{paragraphs.map((p, i) => {
-						return <I18NText key={i} mode="subtext" className="homepage-text footnote">{p}</I18NText>
+						return <I18NText key={i} mode='subtext' className='homepage-text footnote'>{p}</I18NText>
 					})}
-					<I18NText mode="subtext" className="homepage-text footnote no-tablet no-desktop">
-						<Link to={"/about"} rel="noopener noreferrer" style={{ opacity: 0.5, transition: "all 300ms ease" }}>
-							{appText["experimental"]}
-						</Link>
-					</I18NText>
 				</div>
-				<div className="flex-cmn justify-space-between align-end no-mobile" style={{ height: "100%", maxWidth: 400 }}>
+				<div className='justify-space-between align-start no-mobile' style={{ height: '100%', gap: 30 }}>
 					{socials.map((social=[], i) => {
-						return <Social key={i} RTL={isRTL} innerKey={i} icon={social[0] || null} text={social[1] || null} to={social[2] || ""} external={social[3]} />
+						return <Social key={i} RTL={isRTL} innerKey={i} icon={social[0] || null} to={social[1] || ""} external={social[2]} />
 					})}
 				</div>
 			</div>
