@@ -3,7 +3,7 @@
 	"download": "Download",
 	"blog": "Blog",
 	"privacy": "Privacy Policy",
-	"design_principle": "Design shouldn't be an afterthought, it's a principle.",
+	"design_principle": "Design shouldn't be an afterthought; it's a principle.",
 	"usability_rule": "User expectations are a rule, not a suggestion.",
 	"based_on_ubuntu": "Based on the latest Ubuntu {{ubuntu_version}} LTS for robust stability and support.",
 	"experimental_only": "This project is in an experimental status due to multiple technical and legal issues that need to be resolved before a stable release can be made. Do not use this OS if you are not a developer or tester.",
