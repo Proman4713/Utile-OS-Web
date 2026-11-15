@@ -16,7 +16,7 @@ const SecondaryNavItem = ({ text, id="", icon, target="/", onClick=() => { }, in
 	return (
 		<li className="nav-item" {...(id ? { id } : {})} onClick={onClick}>
 			{ icon && <Link to={target}><FontAwesomeIcon icon={icon} fontSize={"2em"} />{text && (<span> &nbsp;&nbsp;</span>)}</Link> }
-			{text && <Link to={target} style={{ fontSize: "1.5em" }} target={internal ? "" : "_blank"}>
+			{text && <Link to={target} style={{ fontSize: '1.5em' }} target={internal ? '' : '_blank'} rel={internal ? '' : 'noopener noreferrer'}>
 				{appText[text] || text}
 			</Link>}
 		</li>
