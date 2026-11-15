@@ -26,8 +26,16 @@ const Appearance = {
 export function AppThemeProvider({
 	children
 }) {
-	const [dark, setDark] = useState(false)
-	const [theme, setTheme] = useState("light")
+	const [dark, setDark] = useState(false);
+	/*
+		It starts light, until it's time for getApplicationTheme to run and determine the theme. Where the localStorage is checked, and automatic
+		is applied if no localStorage theme is found. If automatic is applied, the device's colour scheme is checked and applied to the dark state.
+
+		getApplicationTheme runs once *without* assuming 'automatic' at render, which allows it to determine the theme from user settings as described
+		then put it in this state. Then, if `theme` is 'automatic' (for whichever of the two reasons), it will run again every time the device's colour
+		scheme changes while assuming 'automatic' right away, and update the dark state accordingly.
+	*/
+	const [theme, setTheme] = useState("light");
 
 	/**
 	 * A function to asynchronously get the application theme.
@@ -103,8 +111,12 @@ export function AppThemeProvider({
 		brand: "#1A5E63",
 		darkenedBrand: "color-mix(in srgb, #1A5E63 100%, #000 100%)",
 
-		dynamicWhite: dark ? "#ffffff" : "#000000",
-		dynamicBlack: dark ? "#000000" : "#ffffff",
+		/*
+			! We currently do not have a dark mode as the website's design is relatively neutral, so we'll comment out the dark mode colours for now.
+			! dynamicWhite shall be black and dynamicBlack shall be white in light mode, and vice versa in dark mode.
+		*/
+		dynamicWhite: /*dark ? "#ffffff" : */"#000000",
+		dynamicBlack: /*dark ? "#000000" : */"#ffffff",
 	}), [dark])
 
 	return (

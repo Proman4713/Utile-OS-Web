@@ -1,3 +1,4 @@
+// TODO: Use CSS modules
 import { useContext, useMemo } from "react";
 import { AppThemeContext } from "../../contexts/colours";
 import { localeContext } from "../../contexts/localeManagement";
