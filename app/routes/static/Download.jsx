@@ -7,7 +7,7 @@ import logo from "../../assets/SVGs/logo-transparent.svg";
 import Header from "../../components/UI/Header";
 import AppButton from "../../components/UI/AppButton";
 import { localeContext } from "../../contexts/localeManagement";
-import Footer, { defaultSocials } from "../../components/UI/Footer";
+import Footer from "../../components/UI/Footer";
 import TabbedDiv from "../../components/UI/TabbedDiv";
 import { motion } from "motion/react";
 import useWindowDimensions from "../../utils/windowDimensions";
@@ -74,7 +74,7 @@ export default function Download() {
 					</div>
 				</motion.div>
 			</Section>
-			<Footer socials={defaultSocials.filter((k, i) => k[1] !== "download_utile")} />
+			<Footer />
 		</>
 	);
 }

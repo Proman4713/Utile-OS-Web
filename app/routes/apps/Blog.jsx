@@ -6,6 +6,7 @@ import Section, { motioniseChildren } from '../../components/UI/Section';
 import useLetAnimation from '../../utils/useLetAnimation';
 import Pagination from '../../components/UI/Pagination';
 import { useSearchParams } from 'react-router';
+import Footer from '../../components/UI/Footer';
 
 /**
  * @type {import('react-router').MetaFunction}
@@ -84,6 +85,7 @@ export default function Blog({ loaderData }) {
 					</div>
 				</div>
 			</Section>
+			<Footer	/>
 		</>
 	);
 }

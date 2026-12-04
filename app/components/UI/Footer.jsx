@@ -34,6 +34,8 @@ function Social({ icon, to='', external=true, innerKey, RTL }) {
 	return component
 }
 
+// For potential future use, the default paragraphs and socials can be overridden by passing in props to the Footer component.
+// This allows for flexibility in customising the footer content based on different pages or contexts within the website.
 export const defaultParagraphs = [
 	'experimental_only', 'support_us', 'made_with_passion', 'copyright'
 ]

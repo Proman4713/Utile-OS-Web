@@ -6,7 +6,7 @@ import { useContext } from "react";
 import { motion } from "motion/react"
 import logo from "../../assets/SVGs/logo-transparent.svg"
 import lockupStrict from "../../assets/SVGs/lockup-strict.svg"
-import Footer, { defaultSocials } from "../../components/UI/Footer";
+import Footer from "../../components/UI/Footer";
 import useWindowDimensions from "../../utils/windowDimensions";
 
 export const meta = () => [
@@ -47,7 +47,7 @@ export default function About() {
 			<Section divide={false} noGap>
 				<I18NText mode="subtext" style={{ fontSize: isMobile ? 22 : 32, maxWidth: "85%" }}>description_conclusion</I18NText>
 			</Section>
-			<Footer socials={defaultSocials.filter((k, i) => k[1] !== "experimental")} />
+			<Footer />
 		</>
 	);
 }
