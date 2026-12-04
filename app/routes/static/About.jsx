@@ -10,7 +10,7 @@ import Footer from "../../components/UI/Footer";
 import useWindowDimensions from "../../utils/windowDimensions";
 
 export const meta = () => [
-	{ title: "About — Utile OS" }
+	{ title: "About Utile OS" }
 ];
 
 export default function About() {

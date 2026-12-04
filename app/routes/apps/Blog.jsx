@@ -12,7 +12,7 @@ import Footer from '../../components/UI/Footer';
  * @type {import('react-router').MetaFunction}
  */
 export const meta = () => [
-	{ title: 'The Utile OS blog' }
+	{ title: 'The Utile blog' }
 ];
 
 /**
@@ -61,8 +61,8 @@ export default function Blog({ loaderData }) {
 
 	return (
 		<>
-			<meta property='og:title' content='The Utile OS blog' />
-			<meta property='twitter:title' content='The Utile OS blog' />
+			<meta property='og:title' content='The Utile blog' />
+			<meta property='twitter:title' content='The Utile blog' />
 			<meta property='og:description' content={`Utile OS ${import.meta.env.VITE_APP_OS_VERSION || '26'} — The minimum-friction Linux desktop`} />
 			<meta name='description' content={`Utile OS ${import.meta.env.VITE_APP_OS_VERSION || '26'} — The minimum-friction Linux desktop`} />
 

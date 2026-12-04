@@ -10,7 +10,7 @@ import { motion } from "motion/react";
 import UtileDrawOn from "../../components/anim/UtileDrawOn";
 
 export const meta = () => [
-	{ title: "Home — Utile OS" }
+	{ title: "Utile OS" }
 ];
 
 import neofetchSS from "../../assets/media/neofetch.png";
@@ -66,8 +66,8 @@ export default function Home() {
 
 	return (
 		<>
-			<meta property='og:title' content='Homepage' />
-			<meta property='twitter:title' content='Homepage' />
+			<meta property='og:title' content='Utile OS' />
+			<meta property='twitter:title' content='Utile OS' />
 			<meta property='og:description' content='A minimum-friction Linux desktop' />
 			<meta name='description' content='A minimum-friction Linux desktop' />
 
