@@ -9,6 +9,8 @@ import { faGithub, faYoutube, faMastodon } from '@fortawesome/free-brands-svg-ic
 import { faCoffee, faDownload, faEnvelope, faLegal, faShieldHalved, faWarning } from '@fortawesome/free-solid-svg-icons';
 import useWindowDimensions from '../../utils/windowDimensions';
 import { localeContext } from '../../contexts/localeManagement';
+import { faKoFi } from '@fortawesome/free-brands-svg-icons';
+import { faHeart } from '@fortawesome/free-regular-svg-icons';
 
 function Social({ icon, to='', external=true, innerKey, RTL }) {
 	const content = <>
@@ -45,7 +47,8 @@ export const defaultSocials = [
 	[faYoutube, 'https://youtube.com/@lots_of_codeswallop'],
 	[faGithub, 'https://github.com/Proman4713/Utile-OS'],
 	[faCoffee, 'https://buymeacoffee.com/codeswallop'],
-	[faEnvelope, 'mailto:aaser.mohammed@mawjood.education'],
+	[faKoFi, 'https://ko-fi.com/codeswallop'],
+	[faHeart, 'https://github.com/sponsors/Proman4713'],
 	[faShieldHalved, '/privacy', false],
 ]
 
@@ -67,7 +70,7 @@ export default function Footer({ paragraphs=defaultParagraphs, socials=defaultSo
 						return <I18NText key={i} mode='subtext' className='homepage-text footnote'>{p}</I18NText>
 					})}
 				</div>
-				<div className='justify-space-between align-start no-mobile' style={{ height: '100%', gap: 30 }}>
+				<div className='justify-space-between align-start no-mobile' style={{ height: '100%', gap: 20 }}>
 					{socials.map((social=[], i) => {
 						return <Social key={i} RTL={isRTL} innerKey={i} icon={social[0] || null} to={social[1] || ""} external={social[2]} />
 					})}
